@@ -3,3 +3,12 @@ __pycache__/
 *.pyc
 .env
 .DS_Store
+
+# Internal thesis and development documentation
+docs/implementation_status.md
+docs/investigation_evaluation_protocol.md
+docs/phase2_implementation_report.md
+docs/phase3_integration_report.md
+docs/project_context.md
+docs/research_constraints.md
+AGENTS.md

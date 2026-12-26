@@ -7,7 +7,6 @@ from app.services.alert_service import save_alert
 from app.services.alert_analyzer import explain_alert
 from app.schemas.alert import AlertResponse
 from app.schemas.investigation import InvestigationResponse
-from fastapi import HTTPException
 from app.services.evidence_collector import collect_evidence
 
 
@@ -36,6 +35,7 @@ def analyze_network():
     response = es.search(
         index="live-network",
         size=500,
+        track_total_hits=True,
         query={
             "range": {
                 "@timestamp": {
@@ -49,6 +49,9 @@ def analyze_network():
         ]
     )
 
+    total = response["hits"].get("total")
+    exact = isinstance(total, int) or isinstance(total, dict) and total.get("relation") == "eq"
+    matched = total.get("value") if isinstance(total, dict) else total
     connections = [
         hit["_source"]
         for hit in response["hits"]["hits"]
@@ -94,6 +97,12 @@ def analyze_network():
 
     return {
         "events_analyzed": len(connections),
+        "matched_observations": matched,
+        "detection_limit": 500,
+        "detection_truncated": bool(not exact or matched != len(connections)
+                                    or response.get("timed_out")
+                                    or response.get("_shards", {}).get("failed")),
+        "observation_unit": "socket snapshots",
         "alerts_found": len(saved_alerts),
         "detection_window_start": window_start,
         "detection_window_end": window_end,
@@ -226,7 +235,7 @@ def investigate_alert(alert_id: int):
     result = explain_alert(alert)
     result["summary"] = (
     f"Source IP {alert['source_ip']} generated "
-    f"{alert['connection_count']} network connections. "
+    f"{alert['connection_count']} socket observations. "
     f"{result['summary']}"
     )
 

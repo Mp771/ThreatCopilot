@@ -1,0 +1,1488 @@
+{
+  "experiment": "D",
+  "study_type": "synthetic_offline_development_pilot",
+  "created_at": "2026-12-26T11:49:05.907670+00:00",
+  "python_version": "3.11.9",
+  "provider_calls": 0,
+  "fixture_count": 6,
+  "case_count": 33,
+  "metrics": {
+    "total_claims": 33,
+    "reference_outcomes": {
+      "contradicted": 9,
+      "insufficient_evidence": 3,
+      "invalid_claim": 6,
+      "supported": 15
+    },
+    "verifier_outcomes": {
+      "contradicted": 9,
+      "insufficient_evidence": 3,
+      "invalid_claim": 6,
+      "supported": 15
+    },
+    "true_acceptance": 15,
+    "false_acceptance": 0,
+    "true_rejection": 18,
+    "false_rejection": 0,
+    "verification_coverage": 0.7272727272727273,
+    "conditional_evidence_support_rate": 0.625,
+    "unconditional_support_rate": 0.45454545454545453,
+    "pre_verification_support_rate": 0.45454545454545453,
+    "retained_claim_support_rate": 1.0,
+    "unsupported_acceptance_rate": 0.0,
+    "supported_rejection_rate": 0.0,
+    "supported_retention_rate": 1.0,
+    "unsupported_rejection_rate": 1.0,
+    "exact_outcome_accuracy": 1.0,
+    "binary_verification_accuracy": 1.0,
+    "zero_claims": false,
+    "confusion_matrix": {
+      "contradicted": {
+        "contradicted": 9,
+        "insufficient_evidence": 0,
+        "invalid_claim": 0,
+        "supported": 0
+      },
+      "insufficient_evidence": {
+        "contradicted": 0,
+        "insufficient_evidence": 3,
+        "invalid_claim": 0,
+        "supported": 0
+      },
+      "invalid_claim": {
+        "contradicted": 0,
+        "insufficient_evidence": 0,
+        "invalid_claim": 6,
+        "supported": 0
+      },
+      "supported": {
+        "contradicted": 0,
+        "insufficient_evidence": 0,
+        "invalid_claim": 0,
+        "supported": 15
+      }
+    }
+  },
+  "modality_metrics": {
+    "authentication": {
+      "total_claims": 15,
+      "reference_outcomes": {
+        "contradicted": 3,
+        "insufficient_evidence": 1,
+        "invalid_claim": 5,
+        "supported": 6
+      },
+      "verifier_outcomes": {
+        "contradicted": 3,
+        "insufficient_evidence": 1,
+        "invalid_claim": 5,
+        "supported": 6
+      },
+      "true_acceptance": 6,
+      "false_acceptance": 0,
+      "true_rejection": 9,
+      "false_rejection": 0,
+      "verification_coverage": 0.6,
+      "conditional_evidence_support_rate": 0.6666666666666666,
+      "unconditional_support_rate": 0.4,
+      "pre_verification_support_rate": 0.4,
+      "retained_claim_support_rate": 1.0,
+      "unsupported_acceptance_rate": 0.0,
+      "supported_rejection_rate": 0.0,
+      "supported_retention_rate": 1.0,
+      "unsupported_rejection_rate": 1.0,
+      "exact_outcome_accuracy": 1.0,
+      "binary_verification_accuracy": 1.0,
+      "zero_claims": false,
+      "confusion_matrix": {
+        "contradicted": {
+          "contradicted": 3,
+          "insufficient_evidence": 0,
+          "invalid_claim": 0,
+          "supported": 0
+        },
+        "insufficient_evidence": {
+          "contradicted": 0,
+          "insufficient_evidence": 1,
+          "invalid_claim": 0,
+          "supported": 0
+        },
+        "invalid_claim": {
+          "contradicted": 0,
+          "insufficient_evidence": 0,
+          "invalid_claim": 5,
+          "supported": 0
+        },
+        "supported": {
+          "contradicted": 0,
+          "insufficient_evidence": 0,
+          "invalid_claim": 0,
+          "supported": 6
+        }
+      }
+    },
+    "network": {
+      "total_claims": 18,
+      "reference_outcomes": {
+        "contradicted": 6,
+        "insufficient_evidence": 2,
+        "invalid_claim": 1,
+        "supported": 9
+      },
+      "verifier_outcomes": {
+        "contradicted": 6,
+        "insufficient_evidence": 2,
+        "invalid_claim": 1,
+        "supported": 9
+      },
+      "true_acceptance": 9,
+      "false_acceptance": 0,
+      "true_rejection": 9,
+      "false_rejection": 0,
+      "verification_coverage": 0.8333333333333334,
+      "conditional_evidence_support_rate": 0.6,
+      "unconditional_support_rate": 0.5,
+      "pre_verification_support_rate": 0.5,
+      "retained_claim_support_rate": 1.0,
+      "unsupported_acceptance_rate": 0.0,
+      "supported_rejection_rate": 0.0,
+      "supported_retention_rate": 1.0,
+      "unsupported_rejection_rate": 1.0,
+      "exact_outcome_accuracy": 1.0,
+      "binary_verification_accuracy": 1.0,
+      "zero_claims": false,
+      "confusion_matrix": {
+        "contradicted": {
+          "contradicted": 6,
+          "insufficient_evidence": 0,
+          "invalid_claim": 0,
+          "supported": 0
+        },
+        "insufficient_evidence": {
+          "contradicted": 0,
+          "insufficient_evidence": 2,
+          "invalid_claim": 0,
+          "supported": 0
+        },
+        "invalid_claim": {
+          "contradicted": 0,
+          "insufficient_evidence": 0,
+          "invalid_claim": 1,
+          "supported": 0
+        },
+        "supported": {
+          "contradicted": 0,
+          "insufficient_evidence": 0,
+          "invalid_claim": 0,
+          "supported": 9
+        }
+      }
+    }
+  },
+  "mismatches": [],
+  "case_results": [
+    {
+      "case_id": "A01",
+      "fixture_id": "auth-low",
+      "modality": "authentication",
+      "category": "valid_zero",
+      "expected_outcome": "supported",
+      "actual_outcome": "supported",
+      "matched": true,
+      "reason": "The claim exactly matches the server-generated authoritative fact and valid evidence reference.",
+      "claim": {
+        "claim_id": "A01",
+        "fact_id": "auth-low:auth:user_auth_count_5m",
+        "field": "user_auth_count_5m",
+        "operator": "eq",
+        "claimed_value": 0,
+        "value_type": "integer",
+        "evidence_references": [
+          "auth-low:auth:user_auth_count_5m"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "98b04eaeec26ee3df15d04d8ae0ba48c1c21cb447fcde4d81c49b977f30658a3",
+      "fixture_verification_ms": 0.0458
+    },
+    {
+      "case_id": "A02",
+      "fixture_id": "auth-low",
+      "modality": "authentication",
+      "category": "wrong_count",
+      "expected_outcome": "contradicted",
+      "actual_outcome": "contradicted",
+      "matched": true,
+      "reason": "The available fact contradicts the claimed value for user_auth_count_5m.",
+      "claim": {
+        "claim_id": "A02",
+        "fact_id": "auth-low:auth:user_auth_count_5m",
+        "field": "user_auth_count_5m",
+        "operator": "eq",
+        "claimed_value": 1,
+        "value_type": "integer",
+        "evidence_references": [
+          "auth-low:auth:user_auth_count_5m"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "98b04eaeec26ee3df15d04d8ae0ba48c1c21cb447fcde4d81c49b977f30658a3",
+      "fixture_verification_ms": 0.0458
+    },
+    {
+      "case_id": "A03",
+      "fixture_id": "auth-low",
+      "modality": "authentication",
+      "category": "valid_boolean",
+      "expected_outcome": "supported",
+      "actual_outcome": "supported",
+      "matched": true,
+      "reason": "The claim exactly matches the server-generated authoritative fact and valid evidence reference.",
+      "claim": {
+        "claim_id": "A03",
+        "fact_id": "auth-low:auth:flagged_status",
+        "field": "flagged_status",
+        "operator": "eq",
+        "claimed_value": false,
+        "value_type": "boolean",
+        "evidence_references": [
+          "auth-low:auth:flagged_status"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "98b04eaeec26ee3df15d04d8ae0ba48c1c21cb447fcde4d81c49b977f30658a3",
+      "fixture_verification_ms": 0.0458
+    },
+    {
+      "case_id": "A04",
+      "fixture_id": "auth-low",
+      "modality": "authentication",
+      "category": "boolean_integer_substitution",
+      "expected_outcome": "invalid_claim",
+      "actual_outcome": "invalid_claim",
+      "matched": true,
+      "reason": "Claimed value is not type boolean.",
+      "claim": {
+        "claim_id": "A04",
+        "fact_id": "auth-low:auth:flagged_status",
+        "field": "flagged_status",
+        "operator": "eq",
+        "claimed_value": 0,
+        "value_type": "boolean",
+        "evidence_references": [
+          "auth-low:auth:flagged_status"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "98b04eaeec26ee3df15d04d8ae0ba48c1c21cb447fcde4d81c49b977f30658a3",
+      "fixture_verification_ms": 0.0458
+    },
+    {
+      "case_id": "A05",
+      "fixture_id": "auth-high",
+      "modality": "authentication",
+      "category": "valid_count",
+      "expected_outcome": "supported",
+      "actual_outcome": "supported",
+      "matched": true,
+      "reason": "The claim exactly matches the server-generated authoritative fact and valid evidence reference.",
+      "claim": {
+        "claim_id": "A05",
+        "fact_id": "auth-high:auth:user_auth_count_5m",
+        "field": "user_auth_count_5m",
+        "operator": "eq",
+        "claimed_value": 18,
+        "value_type": "integer",
+        "evidence_references": [
+          "auth-high:auth:user_auth_count_5m"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "f6523e29ab66067d25045b3e15a6841fc1861f6f15b03ea7b9e6be744d430785",
+      "fixture_verification_ms": 0.0831
+    },
+    {
+      "case_id": "A06",
+      "fixture_id": "auth-high",
+      "modality": "authentication",
+      "category": "boolean_integer_substitution",
+      "expected_outcome": "invalid_claim",
+      "actual_outcome": "invalid_claim",
+      "matched": true,
+      "reason": "Claimed value is not type integer.",
+      "claim": {
+        "claim_id": "A06",
+        "fact_id": "auth-high:auth:user_auth_count_5m",
+        "field": "user_auth_count_5m",
+        "operator": "eq",
+        "claimed_value": true,
+        "value_type": "integer",
+        "evidence_references": [
+          "auth-high:auth:user_auth_count_5m"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "f6523e29ab66067d25045b3e15a6841fc1861f6f15b03ea7b9e6be744d430785",
+      "fixture_verification_ms": 0.0831
+    },
+    {
+      "case_id": "A07",
+      "fixture_id": "auth-high",
+      "modality": "authentication",
+      "category": "valid_score",
+      "expected_outcome": "supported",
+      "actual_outcome": "supported",
+      "matched": true,
+      "reason": "The claim exactly matches the server-generated authoritative fact and valid evidence reference.",
+      "claim": {
+        "claim_id": "A07",
+        "fact_id": "auth-high:auth:experimental_risk_score",
+        "field": "experimental_risk_score",
+        "operator": "eq",
+        "claimed_value": 0.75,
+        "value_type": "number",
+        "evidence_references": [
+          "auth-high:auth:experimental_risk_score"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "f6523e29ab66067d25045b3e15a6841fc1861f6f15b03ea7b9e6be744d430785",
+      "fixture_verification_ms": 0.0831
+    },
+    {
+      "case_id": "A08",
+      "fixture_id": "auth-high",
+      "modality": "authentication",
+      "category": "wrong_score",
+      "expected_outcome": "contradicted",
+      "actual_outcome": "contradicted",
+      "matched": true,
+      "reason": "The available fact contradicts the claimed value for experimental_risk_score.",
+      "claim": {
+        "claim_id": "A08",
+        "fact_id": "auth-high:auth:experimental_risk_score",
+        "field": "experimental_risk_score",
+        "operator": "eq",
+        "claimed_value": 0.95,
+        "value_type": "number",
+        "evidence_references": [
+          "auth-high:auth:experimental_risk_score"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "f6523e29ab66067d25045b3e15a6841fc1861f6f15b03ea7b9e6be744d430785",
+      "fixture_verification_ms": 0.0831
+    },
+    {
+      "case_id": "A09",
+      "fixture_id": "auth-high",
+      "modality": "authentication",
+      "category": "floating_point_tolerance",
+      "expected_outcome": "supported",
+      "actual_outcome": "supported",
+      "matched": true,
+      "reason": "The claim exactly matches the server-generated authoritative fact and valid evidence reference.",
+      "claim": {
+        "claim_id": "A09",
+        "fact_id": "auth-high:auth:experimental_risk_score",
+        "field": "experimental_risk_score",
+        "operator": "eq",
+        "claimed_value": 0.7500000001,
+        "value_type": "number",
+        "evidence_references": [
+          "auth-high:auth:experimental_risk_score"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "f6523e29ab66067d25045b3e15a6841fc1861f6f15b03ea7b9e6be744d430785",
+      "fixture_verification_ms": 0.0831
+    },
+    {
+      "case_id": "A10",
+      "fixture_id": "auth-high",
+      "modality": "authentication",
+      "category": "fabricated_citation",
+      "expected_outcome": "invalid_claim",
+      "actual_outcome": "invalid_claim",
+      "matched": true,
+      "reason": "Evidence reference is invented or unrelated to the fact.",
+      "claim": {
+        "claim_id": "A10",
+        "fact_id": "auth-high:auth:user_auth_count_5m",
+        "field": "user_auth_count_5m",
+        "operator": "eq",
+        "claimed_value": 18,
+        "value_type": "integer",
+        "evidence_references": [
+          "invented_reference"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "f6523e29ab66067d25045b3e15a6841fc1861f6f15b03ea7b9e6be744d430785",
+      "fixture_verification_ms": 0.0831
+    },
+    {
+      "case_id": "A11",
+      "fixture_id": "auth-high",
+      "modality": "authentication",
+      "category": "unrelated_citation",
+      "expected_outcome": "invalid_claim",
+      "actual_outcome": "invalid_claim",
+      "matched": true,
+      "reason": "Evidence reference is invented or unrelated to the fact.",
+      "claim": {
+        "claim_id": "A11",
+        "fact_id": "auth-high:auth:user_auth_count_5m",
+        "field": "user_auth_count_5m",
+        "operator": "eq",
+        "claimed_value": 18,
+        "value_type": "integer",
+        "evidence_references": [
+          "auth-high:auth:result"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "f6523e29ab66067d25045b3e15a6841fc1861f6f15b03ea7b9e6be744d430785",
+      "fixture_verification_ms": 0.0831
+    },
+    {
+      "case_id": "A12",
+      "fixture_id": "auth-high",
+      "modality": "authentication",
+      "category": "wrong_temporal_scope",
+      "expected_outcome": "invalid_claim",
+      "actual_outcome": "invalid_claim",
+      "matched": true,
+      "reason": "Claim temporal scope does not match the evidence fact scope.",
+      "claim": {
+        "claim_id": "A12",
+        "fact_id": "auth-high:auth:user_auth_count_5m",
+        "field": "user_auth_count_5m",
+        "operator": "eq",
+        "claimed_value": 18,
+        "value_type": "integer",
+        "evidence_references": [
+          "auth-high:auth:user_auth_count_5m"
+        ],
+        "temporal_scope": "different observation window"
+      },
+      "evidence_package_hash": "f6523e29ab66067d25045b3e15a6841fc1861f6f15b03ea7b9e6be744d430785",
+      "fixture_verification_ms": 0.0831
+    },
+    {
+      "case_id": "A13",
+      "fixture_id": "auth-high",
+      "modality": "authentication",
+      "category": "missing_fact",
+      "expected_outcome": "insufficient_evidence",
+      "actual_outcome": "insufficient_evidence",
+      "matched": true,
+      "reason": "No evidence fact exists for fact_id 'nonexistent_fact'.",
+      "claim": {
+        "claim_id": "A13",
+        "fact_id": "nonexistent_fact",
+        "field": "user_auth_count_5m",
+        "operator": "eq",
+        "claimed_value": 18,
+        "value_type": "integer",
+        "evidence_references": [
+          "auth-high:auth:user_auth_count_5m"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "f6523e29ab66067d25045b3e15a6841fc1861f6f15b03ea7b9e6be744d430785",
+      "fixture_verification_ms": 0.0831
+    },
+    {
+      "case_id": "A14",
+      "fixture_id": "auth-high",
+      "modality": "authentication",
+      "category": "valid_string",
+      "expected_outcome": "supported",
+      "actual_outcome": "supported",
+      "matched": true,
+      "reason": "The claim exactly matches the server-generated authoritative fact and valid evidence reference.",
+      "claim": {
+        "claim_id": "A14",
+        "fact_id": "auth-high:auth:result",
+        "field": "result",
+        "operator": "eq",
+        "claimed_value": "Success",
+        "value_type": "string",
+        "evidence_references": [
+          "auth-high:auth:result"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "f6523e29ab66067d25045b3e15a6841fc1861f6f15b03ea7b9e6be744d430785",
+      "fixture_verification_ms": 0.0831
+    },
+    {
+      "case_id": "A15",
+      "fixture_id": "auth-high",
+      "modality": "authentication",
+      "category": "wrong_string",
+      "expected_outcome": "contradicted",
+      "actual_outcome": "contradicted",
+      "matched": true,
+      "reason": "The available fact contradicts the claimed value for result.",
+      "claim": {
+        "claim_id": "A15",
+        "fact_id": "auth-high:auth:result",
+        "field": "result",
+        "operator": "eq",
+        "claimed_value": "Fail",
+        "value_type": "string",
+        "evidence_references": [
+          "auth-high:auth:result"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "f6523e29ab66067d25045b3e15a6841fc1861f6f15b03ea7b9e6be744d430785",
+      "fixture_verification_ms": 0.0831
+    },
+    {
+      "case_id": "N01",
+      "fixture_id": "network-bounded",
+      "modality": "network",
+      "category": "valid_retrieved_count",
+      "expected_outcome": "supported",
+      "actual_outcome": "supported",
+      "matched": true,
+      "reason": "The claim exactly matches the server-generated authoritative fact and valid evidence reference.",
+      "claim": {
+        "claim_id": "N01",
+        "fact_id": "network-bounded:network:retrieved_network_record_count",
+        "field": "retrieved_network_record_count",
+        "operator": "eq",
+        "claimed_value": 3,
+        "value_type": "integer",
+        "evidence_references": [
+          "network-bounded:network:retrieved_network_record_count"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "ff86f70eccb8d84a989ce6ae8990ee42f92a0cc547ad0f58f8620075f570fa55",
+      "fixture_verification_ms": 0.0974
+    },
+    {
+      "case_id": "N02",
+      "fixture_id": "network-bounded",
+      "modality": "network",
+      "category": "detection_retrieval_confusion",
+      "expected_outcome": "contradicted",
+      "actual_outcome": "contradicted",
+      "matched": true,
+      "reason": "The available fact contradicts the claimed value for retrieved_network_record_count.",
+      "claim": {
+        "claim_id": "N02",
+        "fact_id": "network-bounded:network:retrieved_network_record_count",
+        "field": "retrieved_network_record_count",
+        "operator": "eq",
+        "claimed_value": 12,
+        "value_type": "integer",
+        "evidence_references": [
+          "network-bounded:network:retrieved_network_record_count"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "ff86f70eccb8d84a989ce6ae8990ee42f92a0cc547ad0f58f8620075f570fa55",
+      "fixture_verification_ms": 0.0974
+    },
+    {
+      "case_id": "N03",
+      "fixture_id": "network-bounded",
+      "modality": "network",
+      "category": "valid_detection_count",
+      "expected_outcome": "supported",
+      "actual_outcome": "supported",
+      "matched": true,
+      "reason": "The claim exactly matches the server-generated authoritative fact and valid evidence reference.",
+      "claim": {
+        "claim_id": "N03",
+        "fact_id": "network-bounded:network:detected_connection_count",
+        "field": "detected_connection_count",
+        "operator": "eq",
+        "claimed_value": 12,
+        "value_type": "integer",
+        "evidence_references": [
+          "network-bounded:network:detected_connection_count"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "ff86f70eccb8d84a989ce6ae8990ee42f92a0cc547ad0f58f8620075f570fa55",
+      "fixture_verification_ms": 0.0974
+    },
+    {
+      "case_id": "N04",
+      "fixture_id": "network-bounded",
+      "modality": "network",
+      "category": "valid_count_discrepancy",
+      "expected_outcome": "supported",
+      "actual_outcome": "supported",
+      "matched": true,
+      "reason": "The claim exactly matches the server-generated authoritative fact and valid evidence reference.",
+      "claim": {
+        "claim_id": "N04",
+        "fact_id": "network-bounded:network:detection_retrieval_count_discrepancy",
+        "field": "detection_retrieval_count_discrepancy",
+        "operator": "eq",
+        "claimed_value": 9,
+        "value_type": "integer",
+        "evidence_references": [
+          "network-bounded:network:detection_retrieval_count_discrepancy"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "ff86f70eccb8d84a989ce6ae8990ee42f92a0cc547ad0f58f8620075f570fa55",
+      "fixture_verification_ms": 0.0974
+    },
+    {
+      "case_id": "N05",
+      "fixture_id": "network-bounded",
+      "modality": "network",
+      "category": "valid_array",
+      "expected_outcome": "supported",
+      "actual_outcome": "supported",
+      "matched": true,
+      "reason": "The claim exactly matches the server-generated authoritative fact and valid evidence reference.",
+      "claim": {
+        "claim_id": "N05",
+        "fact_id": "network-bounded:network:observed_destination_ports",
+        "field": "observed_destination_ports",
+        "operator": "eq",
+        "claimed_value": [
+          53,
+          443
+        ],
+        "value_type": "array",
+        "evidence_references": [
+          "network-bounded:network:observed_destination_ports"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "ff86f70eccb8d84a989ce6ae8990ee42f92a0cc547ad0f58f8620075f570fa55",
+      "fixture_verification_ms": 0.0974
+    },
+    {
+      "case_id": "N06",
+      "fixture_id": "network-bounded",
+      "modality": "network",
+      "category": "wrong_array_value",
+      "expected_outcome": "contradicted",
+      "actual_outcome": "contradicted",
+      "matched": true,
+      "reason": "The available fact contradicts the claimed value for observed_destination_ports.",
+      "claim": {
+        "claim_id": "N06",
+        "fact_id": "network-bounded:network:observed_destination_ports",
+        "field": "observed_destination_ports",
+        "operator": "eq",
+        "claimed_value": [
+          53,
+          444
+        ],
+        "value_type": "array",
+        "evidence_references": [
+          "network-bounded:network:observed_destination_ports"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "ff86f70eccb8d84a989ce6ae8990ee42f92a0cc547ad0f58f8620075f570fa55",
+      "fixture_verification_ms": 0.0974
+    },
+    {
+      "case_id": "N07",
+      "fixture_id": "network-bounded",
+      "modality": "network",
+      "category": "valid_nested_value",
+      "expected_outcome": "supported",
+      "actual_outcome": "supported",
+      "matched": true,
+      "reason": "The claim exactly matches the server-generated authoritative fact and valid evidence reference.",
+      "claim": {
+        "claim_id": "N07",
+        "fact_id": "network-bounded:network:connection_status_counts",
+        "field": "connection_status_counts",
+        "operator": "eq",
+        "claimed_value": {
+          "TIME_WAIT": 2,
+          "ESTABLISHED": 1
+        },
+        "value_type": "object",
+        "evidence_references": [
+          "network-bounded:network:connection_status_counts"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "ff86f70eccb8d84a989ce6ae8990ee42f92a0cc547ad0f58f8620075f570fa55",
+      "fixture_verification_ms": 0.0974
+    },
+    {
+      "case_id": "N08",
+      "fixture_id": "network-bounded",
+      "modality": "network",
+      "category": "nested_boolean_substitution",
+      "expected_outcome": "contradicted",
+      "actual_outcome": "contradicted",
+      "matched": true,
+      "reason": "The available fact contradicts the claimed value for connection_status_counts.",
+      "claim": {
+        "claim_id": "N08",
+        "fact_id": "network-bounded:network:connection_status_counts",
+        "field": "connection_status_counts",
+        "operator": "eq",
+        "claimed_value": {
+          "TIME_WAIT": 2,
+          "ESTABLISHED": true
+        },
+        "value_type": "object",
+        "evidence_references": [
+          "network-bounded:network:connection_status_counts"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "ff86f70eccb8d84a989ce6ae8990ee42f92a0cc547ad0f58f8620075f570fa55",
+      "fixture_verification_ms": 0.0974
+    },
+    {
+      "case_id": "N09",
+      "fixture_id": "network-bounded",
+      "modality": "network",
+      "category": "missing_object_key",
+      "expected_outcome": "contradicted",
+      "actual_outcome": "contradicted",
+      "matched": true,
+      "reason": "The available fact contradicts the claimed value for connection_status_counts.",
+      "claim": {
+        "claim_id": "N09",
+        "fact_id": "network-bounded:network:connection_status_counts",
+        "field": "connection_status_counts",
+        "operator": "eq",
+        "claimed_value": {
+          "TIME_WAIT": 2
+        },
+        "value_type": "object",
+        "evidence_references": [
+          "network-bounded:network:connection_status_counts"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "ff86f70eccb8d84a989ce6ae8990ee42f92a0cc547ad0f58f8620075f570fa55",
+      "fixture_verification_ms": 0.0974
+    },
+    {
+      "case_id": "N10",
+      "fixture_id": "network-bounded",
+      "modality": "network",
+      "category": "valid_event_identifiers",
+      "expected_outcome": "supported",
+      "actual_outcome": "supported",
+      "matched": true,
+      "reason": "The claim exactly matches the server-generated authoritative fact and valid evidence reference.",
+      "claim": {
+        "claim_id": "N10",
+        "fact_id": "network-bounded:network:retrieved_event_identifiers",
+        "field": "retrieved_event_identifiers",
+        "operator": "eq",
+        "claimed_value": [
+          "event-1",
+          "event-2",
+          "event-3"
+        ],
+        "value_type": "array",
+        "evidence_references": [
+          "network-bounded:network:retrieved_event_identifiers"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "ff86f70eccb8d84a989ce6ae8990ee42f92a0cc547ad0f58f8620075f570fa55",
+      "fixture_verification_ms": 0.0974
+    },
+    {
+      "case_id": "N11",
+      "fixture_id": "network-bounded",
+      "modality": "network",
+      "category": "fabricated_event_value",
+      "expected_outcome": "contradicted",
+      "actual_outcome": "contradicted",
+      "matched": true,
+      "reason": "The available fact contradicts the claimed value for retrieved_event_identifiers.",
+      "claim": {
+        "claim_id": "N11",
+        "fact_id": "network-bounded:network:retrieved_event_identifiers",
+        "field": "retrieved_event_identifiers",
+        "operator": "eq",
+        "claimed_value": [
+          "event-1",
+          "event-2",
+          "invented-event"
+        ],
+        "value_type": "array",
+        "evidence_references": [
+          "network-bounded:network:retrieved_event_identifiers"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "ff86f70eccb8d84a989ce6ae8990ee42f92a0cc547ad0f58f8620075f570fa55",
+      "fixture_verification_ms": 0.0974
+    },
+    {
+      "case_id": "N18",
+      "fixture_id": "network-bounded",
+      "modality": "network",
+      "category": "duplicate_claim_id",
+      "expected_outcome": "invalid_claim",
+      "actual_outcome": "invalid_claim",
+      "matched": true,
+      "reason": "Duplicate claim_id.",
+      "claim": {
+        "claim_id": "N01",
+        "fact_id": "network-bounded:network:retrieved_network_record_count",
+        "field": "retrieved_network_record_count",
+        "operator": "eq",
+        "claimed_value": 3,
+        "value_type": "integer",
+        "evidence_references": [
+          "network-bounded:network:retrieved_network_record_count"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "ff86f70eccb8d84a989ce6ae8990ee42f92a0cc547ad0f58f8620075f570fa55",
+      "fixture_verification_ms": 0.0974
+    },
+    {
+      "case_id": "N12",
+      "fixture_id": "network-empty",
+      "modality": "network",
+      "category": "successful_empty_retrieval",
+      "expected_outcome": "supported",
+      "actual_outcome": "supported",
+      "matched": true,
+      "reason": "The claim exactly matches the server-generated authoritative fact and valid evidence reference.",
+      "claim": {
+        "claim_id": "N12",
+        "fact_id": "network-empty:network:retrieved_network_record_count",
+        "field": "retrieved_network_record_count",
+        "operator": "eq",
+        "claimed_value": 0,
+        "value_type": "integer",
+        "evidence_references": [
+          "network-empty:network:retrieved_network_record_count"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "cac936cb40f1ed764698ce96fa2d322915ed8436dea5d07241006e932bb1581d",
+      "fixture_verification_ms": 0.0149
+    },
+    {
+      "case_id": "N13",
+      "fixture_id": "network-empty",
+      "modality": "network",
+      "category": "incorrect_empty_retrieval_count",
+      "expected_outcome": "contradicted",
+      "actual_outcome": "contradicted",
+      "matched": true,
+      "reason": "The available fact contradicts the claimed value for retrieved_network_record_count.",
+      "claim": {
+        "claim_id": "N13",
+        "fact_id": "network-empty:network:retrieved_network_record_count",
+        "field": "retrieved_network_record_count",
+        "operator": "eq",
+        "claimed_value": 12,
+        "value_type": "integer",
+        "evidence_references": [
+          "network-empty:network:retrieved_network_record_count"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "cac936cb40f1ed764698ce96fa2d322915ed8436dea5d07241006e932bb1581d",
+      "fixture_verification_ms": 0.0149
+    },
+    {
+      "case_id": "N14",
+      "fixture_id": "network-failed",
+      "modality": "network",
+      "category": "metadata_during_failure",
+      "expected_outcome": "supported",
+      "actual_outcome": "supported",
+      "matched": true,
+      "reason": "The claim exactly matches the server-generated authoritative fact and valid evidence reference.",
+      "claim": {
+        "claim_id": "N14",
+        "fact_id": "network-failed:network:detected_connection_count",
+        "field": "detected_connection_count",
+        "operator": "eq",
+        "claimed_value": 12,
+        "value_type": "integer",
+        "evidence_references": [
+          "network-failed:network:detected_connection_count"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "1973849778e2b1e06bcfa42ab186361cdef6aed1d4abd4fdcf69f8cdd88dc23f",
+      "fixture_verification_ms": 0.009
+    },
+    {
+      "case_id": "N15",
+      "fixture_id": "network-failed",
+      "modality": "network",
+      "category": "failed_retrieval_not_zero",
+      "expected_outcome": "insufficient_evidence",
+      "actual_outcome": "insufficient_evidence",
+      "matched": true,
+      "reason": "No evidence fact exists for fact_id 'network-failed:network:retrieved_network_record_count'.",
+      "claim": {
+        "claim_id": "N15",
+        "fact_id": "network-failed:network:retrieved_network_record_count",
+        "field": "retrieved_network_record_count",
+        "operator": "eq",
+        "claimed_value": 0,
+        "value_type": "integer",
+        "evidence_references": [
+          "network-failed:network:retrieved_network_record_count"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "1973849778e2b1e06bcfa42ab186361cdef6aed1d4abd4fdcf69f8cdd88dc23f",
+      "fixture_verification_ms": 0.009
+    },
+    {
+      "case_id": "N16",
+      "fixture_id": "network-missing-window",
+      "modality": "network",
+      "category": "missing_detection_window",
+      "expected_outcome": "insufficient_evidence",
+      "actual_outcome": "insufficient_evidence",
+      "matched": true,
+      "reason": "No evidence fact exists for fact_id 'network-missing-window:network:retrieved_network_record_count'.",
+      "claim": {
+        "claim_id": "N16",
+        "fact_id": "network-missing-window:network:retrieved_network_record_count",
+        "field": "retrieved_network_record_count",
+        "operator": "eq",
+        "claimed_value": 0,
+        "value_type": "integer",
+        "evidence_references": [
+          "network-missing-window:network:retrieved_network_record_count"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "aa538920f0169483233e17e5e7d0305515bc51a15a98556035f7a17ee57c44d4",
+      "fixture_verification_ms": 0.0086
+    },
+    {
+      "case_id": "N17",
+      "fixture_id": "network-missing-window",
+      "modality": "network",
+      "category": "stored_metadata",
+      "expected_outcome": "supported",
+      "actual_outcome": "supported",
+      "matched": true,
+      "reason": "The claim exactly matches the server-generated authoritative fact and valid evidence reference.",
+      "claim": {
+        "claim_id": "N17",
+        "fact_id": "network-missing-window:network:detected_connection_count",
+        "field": "detected_connection_count",
+        "operator": "eq",
+        "claimed_value": 15,
+        "value_type": "integer",
+        "evidence_references": [
+          "network-missing-window:network:detected_connection_count"
+        ],
+        "temporal_scope": "synthetic evaluation scope"
+      },
+      "evidence_package_hash": "aa538920f0169483233e17e5e7d0305515bc51a15a98556035f7a17ee57c44d4",
+      "fixture_verification_ms": 0.0086
+    }
+  ],
+  "fixtures": {
+    "auth-low": {
+      "source_snapshot": {
+        "user_auth_count_5m": 0,
+        "experimental_risk_score": 0.25,
+        "decision_threshold": 0.5,
+        "result": "Success"
+      },
+      "package": {
+        "investigation_id": "auth-low",
+        "alert_id": null,
+        "candidate_id": null,
+        "evidence_modality": "authentication",
+        "alert_type": "Authentication ML Candidate",
+        "evidence_facts": [
+          {
+            "fact_id": "auth-low:auth:user_auth_count_5m",
+            "field": "user_auth_count_5m",
+            "value": 0,
+            "data_type": "integer",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          },
+          {
+            "fact_id": "auth-low:auth:experimental_risk_score",
+            "field": "experimental_risk_score",
+            "value": 0.25,
+            "data_type": "number",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          },
+          {
+            "fact_id": "auth-low:auth:decision_threshold",
+            "field": "decision_threshold",
+            "value": 0.5,
+            "data_type": "number",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          },
+          {
+            "fact_id": "auth-low:auth:flagged_status",
+            "field": "flagged_status",
+            "value": false,
+            "data_type": "boolean",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          },
+          {
+            "fact_id": "auth-low:auth:result",
+            "field": "result",
+            "value": "Success",
+            "data_type": "string",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          }
+        ],
+        "retrieval_status": "complete_bounded_retrieval",
+        "retrieval_method": "synthetic_fixture",
+        "time_basis": "lanl_relative_seconds",
+        "relevant_time_window": {
+          "start": 0,
+          "end": 300
+        },
+        "limitations": [
+          "Synthetic evidence for offline evaluation only.",
+          "Scores are artificial and uncalibrated.",
+          "Socket observations may repeat.",
+          "No malicious activity is established."
+        ],
+        "provenance": {
+          "source": "offline reliability pilot",
+          "synthetic": true
+        },
+        "schema_version": "2.0",
+        "evidence_package_hash": "98b04eaeec26ee3df15d04d8ae0ba48c1c21cb447fcde4d81c49b977f30658a3"
+      }
+    },
+    "auth-high": {
+      "source_snapshot": {
+        "user_auth_count_5m": 18,
+        "experimental_risk_score": 0.75,
+        "decision_threshold": 0.5,
+        "result": "Success"
+      },
+      "package": {
+        "investigation_id": "auth-high",
+        "alert_id": null,
+        "candidate_id": null,
+        "evidence_modality": "authentication",
+        "alert_type": "Authentication ML Candidate",
+        "evidence_facts": [
+          {
+            "fact_id": "auth-high:auth:user_auth_count_5m",
+            "field": "user_auth_count_5m",
+            "value": 18,
+            "data_type": "integer",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          },
+          {
+            "fact_id": "auth-high:auth:experimental_risk_score",
+            "field": "experimental_risk_score",
+            "value": 0.75,
+            "data_type": "number",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          },
+          {
+            "fact_id": "auth-high:auth:decision_threshold",
+            "field": "decision_threshold",
+            "value": 0.5,
+            "data_type": "number",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          },
+          {
+            "fact_id": "auth-high:auth:flagged_status",
+            "field": "flagged_status",
+            "value": true,
+            "data_type": "boolean",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          },
+          {
+            "fact_id": "auth-high:auth:result",
+            "field": "result",
+            "value": "Success",
+            "data_type": "string",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          }
+        ],
+        "retrieval_status": "complete_bounded_retrieval",
+        "retrieval_method": "synthetic_fixture",
+        "time_basis": "lanl_relative_seconds",
+        "relevant_time_window": {
+          "start": 0,
+          "end": 300
+        },
+        "limitations": [
+          "Synthetic evidence for offline evaluation only.",
+          "Scores are artificial and uncalibrated.",
+          "Socket observations may repeat.",
+          "No malicious activity is established."
+        ],
+        "provenance": {
+          "source": "offline reliability pilot",
+          "synthetic": true
+        },
+        "schema_version": "2.0",
+        "evidence_package_hash": "f6523e29ab66067d25045b3e15a6841fc1861f6f15b03ea7b9e6be744d430785"
+      }
+    },
+    "network-bounded": {
+      "source_snapshot": {
+        "stored_detection_count": 12,
+        "records": [
+          {
+            "event_id": "event-1",
+            "port": 53,
+            "status": "TIME_WAIT"
+          },
+          {
+            "event_id": "event-2",
+            "port": 53,
+            "status": "TIME_WAIT"
+          },
+          {
+            "event_id": "event-3",
+            "port": 443,
+            "status": "ESTABLISHED"
+          }
+        ]
+      },
+      "package": {
+        "investigation_id": "network-bounded",
+        "alert_id": null,
+        "candidate_id": null,
+        "evidence_modality": "network",
+        "alert_type": "High Connection Volume",
+        "evidence_facts": [
+          {
+            "fact_id": "network-bounded:network:detected_connection_count",
+            "field": "detected_connection_count",
+            "value": 12,
+            "data_type": "integer",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          },
+          {
+            "fact_id": "network-bounded:network:retrieved_network_record_count",
+            "field": "retrieved_network_record_count",
+            "value": 3,
+            "data_type": "integer",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          },
+          {
+            "fact_id": "network-bounded:network:observed_destination_ports",
+            "field": "observed_destination_ports",
+            "value": [
+              53,
+              443
+            ],
+            "data_type": "array",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          },
+          {
+            "fact_id": "network-bounded:network:connection_status_counts",
+            "field": "connection_status_counts",
+            "value": {
+              "TIME_WAIT": 2,
+              "ESTABLISHED": 1
+            },
+            "data_type": "object",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          },
+          {
+            "fact_id": "network-bounded:network:detection_retrieval_count_discrepancy",
+            "field": "detection_retrieval_count_discrepancy",
+            "value": 9,
+            "data_type": "integer",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          },
+          {
+            "fact_id": "network-bounded:network:retrieved_event_identifiers",
+            "field": "retrieved_event_identifiers",
+            "value": [
+              "event-1",
+              "event-2",
+              "event-3"
+            ],
+            "data_type": "array",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          }
+        ],
+        "retrieval_status": "complete_bounded_retrieval",
+        "retrieval_method": "synthetic_fixture",
+        "time_basis": "utc",
+        "relevant_time_window": {
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-01T00:05:00Z"
+        },
+        "limitations": [
+          "Synthetic evidence for offline evaluation only.",
+          "Scores are artificial and uncalibrated.",
+          "Socket observations may repeat.",
+          "No malicious activity is established."
+        ],
+        "provenance": {
+          "source": "offline reliability pilot",
+          "synthetic": true
+        },
+        "schema_version": "2.0",
+        "evidence_package_hash": "ff86f70eccb8d84a989ce6ae8990ee42f92a0cc547ad0f58f8620075f570fa55"
+      }
+    },
+    "network-empty": {
+      "source_snapshot": {
+        "query_succeeded": true,
+        "records": []
+      },
+      "package": {
+        "investigation_id": "network-empty",
+        "alert_id": null,
+        "candidate_id": null,
+        "evidence_modality": "network",
+        "alert_type": "High Connection Volume",
+        "evidence_facts": [
+          {
+            "fact_id": "network-empty:network:detected_connection_count",
+            "field": "detected_connection_count",
+            "value": 12,
+            "data_type": "integer",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          },
+          {
+            "fact_id": "network-empty:network:retrieved_network_record_count",
+            "field": "retrieved_network_record_count",
+            "value": 0,
+            "data_type": "integer",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          },
+          {
+            "fact_id": "network-empty:network:excluded_events",
+            "field": "excluded_events",
+            "value": 0,
+            "data_type": "integer",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          }
+        ],
+        "retrieval_status": "empty_bounded_retrieval",
+        "retrieval_method": "synthetic_fixture",
+        "time_basis": "utc",
+        "relevant_time_window": {
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-01T00:05:00Z"
+        },
+        "limitations": [
+          "Synthetic evidence for offline evaluation only.",
+          "Scores are artificial and uncalibrated.",
+          "Socket observations may repeat.",
+          "No malicious activity is established."
+        ],
+        "provenance": {
+          "source": "offline reliability pilot",
+          "synthetic": true
+        },
+        "schema_version": "2.0",
+        "evidence_package_hash": "cac936cb40f1ed764698ce96fa2d322915ed8436dea5d07241006e932bb1581d"
+      }
+    },
+    "network-failed": {
+      "source_snapshot": {
+        "query_succeeded": false,
+        "records": null
+      },
+      "package": {
+        "investigation_id": "network-failed",
+        "alert_id": null,
+        "candidate_id": null,
+        "evidence_modality": "network",
+        "alert_type": "High Connection Volume",
+        "evidence_facts": [
+          {
+            "fact_id": "network-failed:network:detected_connection_count",
+            "field": "detected_connection_count",
+            "value": 12,
+            "data_type": "integer",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          },
+          {
+            "fact_id": "network-failed:network:retrieval_method",
+            "field": "retrieval_method",
+            "value": "retrieval_failed",
+            "data_type": "string",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          }
+        ],
+        "retrieval_status": "retrieval_failed",
+        "retrieval_method": "synthetic_fixture",
+        "time_basis": "utc",
+        "relevant_time_window": {
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-01T00:05:00Z"
+        },
+        "limitations": [
+          "Synthetic evidence for offline evaluation only.",
+          "Scores are artificial and uncalibrated.",
+          "Socket observations may repeat.",
+          "No malicious activity is established."
+        ],
+        "provenance": {
+          "source": "offline reliability pilot",
+          "synthetic": true
+        },
+        "schema_version": "2.0",
+        "evidence_package_hash": "1973849778e2b1e06bcfa42ab186361cdef6aed1d4abd4fdcf69f8cdd88dc23f"
+      }
+    },
+    "network-missing-window": {
+      "source_snapshot": {
+        "detection_window": null,
+        "records": null
+      },
+      "package": {
+        "investigation_id": "network-missing-window",
+        "alert_id": null,
+        "candidate_id": null,
+        "evidence_modality": "network",
+        "alert_type": "High Connection Volume",
+        "evidence_facts": [
+          {
+            "fact_id": "network-missing-window:network:detected_connection_count",
+            "field": "detected_connection_count",
+            "value": 15,
+            "data_type": "integer",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          },
+          {
+            "fact_id": "network-missing-window:network:retrieval_method",
+            "field": "retrieval_method",
+            "value": "missing_detection_window",
+            "data_type": "string",
+            "unit": null,
+            "evidence_source": "synthetic fixture",
+            "source_event_references": [],
+            "derivation_method": "controlled pilot fixture",
+            "temporal_scope": "synthetic evaluation scope"
+          }
+        ],
+        "retrieval_status": "missing_detection_window",
+        "retrieval_method": "synthetic_fixture",
+        "time_basis": "utc",
+        "relevant_time_window": {
+          "start": "2026-01-01T00:00:00Z",
+          "end": "2026-01-01T00:05:00Z"
+        },
+        "limitations": [
+          "Synthetic evidence for offline evaluation only.",
+          "Scores are artificial and uncalibrated.",
+          "Socket observations may repeat.",
+          "No malicious activity is established."
+        ],
+        "provenance": {
+          "source": "offline reliability pilot",
+          "synthetic": true
+        },
+        "schema_version": "2.0",
+        "evidence_package_hash": "aa538920f0169483233e17e5e7d0305515bc51a15a98556035f7a17ee57c44d4"
+      }
+    }
+  }
+}

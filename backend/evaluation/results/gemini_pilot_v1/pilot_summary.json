@@ -1,0 +1,68 @@
+{
+  "study_type": "gemini_feasibility_pilot",
+  "planned_requests": 4,
+  "provider_requests_attempted": 1,
+  "provider_responses": 1,
+  "valid_paired_drafts": 0,
+  "fallbacks": 1,
+  "unprocessed_cases": 3,
+  "stop_reason": "schema_validation_failure",
+  "metrics": {
+    "total_claims": 0,
+    "reference_outcomes": {
+      "contradicted": 0,
+      "insufficient_evidence": 0,
+      "invalid_claim": 0,
+      "supported": 0
+    },
+    "verifier_outcomes": {
+      "contradicted": 0,
+      "insufficient_evidence": 0,
+      "invalid_claim": 0,
+      "supported": 0
+    },
+    "true_acceptance": 0,
+    "false_acceptance": 0,
+    "true_rejection": 0,
+    "false_rejection": 0,
+    "verification_coverage": null,
+    "conditional_evidence_support_rate": null,
+    "unconditional_support_rate": null,
+    "pre_verification_support_rate": null,
+    "retained_claim_support_rate": null,
+    "unsupported_acceptance_rate": null,
+    "supported_rejection_rate": null,
+    "supported_retention_rate": null,
+    "unsupported_rejection_rate": null,
+    "exact_outcome_accuracy": null,
+    "binary_verification_accuracy": null,
+    "zero_claims": true,
+    "confusion_matrix": {
+      "contradicted": {
+        "contradicted": 0,
+        "insufficient_evidence": 0,
+        "invalid_claim": 0,
+        "supported": 0
+      },
+      "insufficient_evidence": {
+        "contradicted": 0,
+        "insufficient_evidence": 0,
+        "invalid_claim": 0,
+        "supported": 0
+      },
+      "invalid_claim": {
+        "contradicted": 0,
+        "insufficient_evidence": 0,
+        "invalid_claim": 0,
+        "supported": 0
+      },
+      "supported": {
+        "contradicted": 0,
+        "insufficient_evidence": 0,
+        "invalid_claim": 0,
+        "supported": 0
+      }
+    }
+  },
+  "reference_scope": "Preliminary automated scalar claim reference rubric"
+}

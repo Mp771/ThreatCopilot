@@ -22,6 +22,8 @@ def register(data: RegisterRequest):
     )
 
     if cur.fetchone():
+        cur.close()
+        conn.close()
         raise HTTPException(
             status_code=400,
             detail="User already exists"

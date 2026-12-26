@@ -69,7 +69,7 @@ def detect_suspicious_connections(connections):
             "source_ip": local_ip,
             "destination_ip": remote_ip,
             "description": (
-                f"{count} connections from {local_ip} "
+                f"{count} socket observations from {local_ip} "
                 f"to {remote_ip}"
             ),
             "connection_count": count,

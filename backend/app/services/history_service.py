@@ -2,17 +2,17 @@ import json
 from app.db.postgres import get_connection
 
 
-def save_investigation(query, summary, events):
+def save_investigation(query, summary, events, user_id=None):
 
     conn = get_connection()
     cur = conn.cursor()
 
     cur.execute(
         """
-        INSERT INTO investigations (query, summary, events)
-        VALUES (%s, %s, %s)
+        INSERT INTO investigations (query, summary, events, user_id)
+        VALUES (%s, %s, %s, %s)
         """,
-        (query, summary, json.dumps(events))
+        (query, summary, json.dumps(events), user_id)
     )
 
     conn.commit()
@@ -20,7 +20,7 @@ def save_investigation(query, summary, events):
     conn.close()
 
 
-def get_investigations(limit=20):
+def get_investigations(user_id, limit=20):
 
     conn = get_connection()
     cur = conn.cursor()
@@ -29,10 +29,11 @@ def get_investigations(limit=20):
         """
         SELECT id, query, summary, created_at
         FROM investigations
+        WHERE user_id = %s
         ORDER BY created_at DESC
         LIMIT %s
         """,
-        (limit,)
+        (user_id, limit)
     )
 
     rows = cur.fetchall()
@@ -53,7 +54,7 @@ def get_investigations(limit=20):
     return investigations
 
 
-def get_investigation_by_id(investigation_id):
+def get_investigation_by_id(investigation_id, user_id):
 
     conn = get_connection()
     cur = conn.cursor()
@@ -62,9 +63,9 @@ def get_investigation_by_id(investigation_id):
         """
         SELECT query, summary, events
         FROM investigations
-        WHERE id = %s
+        WHERE id = %s AND user_id = %s
         """,
-        (investigation_id,)
+        (investigation_id, user_id)
     )
 
     row = cur.fetchone()

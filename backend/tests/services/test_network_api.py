@@ -1,3 +1,4 @@
+import pytest
 
 from datetime import datetime, timezone
 
@@ -9,6 +10,18 @@ import app.services.evidence_collector as evidence_collector
 
 
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def authenticated_client(monkeypatch):
+    from app.auth import dependencies
+    from jose import jwt
+    monkeypatch.setattr(dependencies, "SECRET_KEY", "test-only")
+    monkeypatch.setattr(dependencies, "ALGORITHM", "HS256")
+    token = jwt.encode({"user_id": 1, "sub": "test", "exp": 4102444800},
+                       "test-only", algorithm="HS256")
+    monkeypatch.setitem(client.headers, "Authorization", "Bearer " + token)
+
 
 
 def make_alert_row(

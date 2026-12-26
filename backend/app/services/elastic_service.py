@@ -9,12 +9,6 @@ DEMO_MODE = os.getenv("DEMO_MODE", "true").lower() == "true"
 
 es = Elasticsearch(ELASTIC_URL)
 
-MITRE_MAP = {
-    "failure": "T1110 - Brute Force",
-    "malware_detected": "T1204 - User Execution"
-}
-
-
 def build_time_filter(time_range: Optional[str]):
     if DEMO_MODE:
         return None
@@ -79,7 +73,8 @@ def search_events(event=None, protocol=None, user=None, time_range=None):
     for hit in response["hits"]["hits"]:
         source = hit["_source"]
 
-        mitre = MITRE_MAP.get(source.get("event.action"))
+        # A single event category cannot establish an ATT&CK technique.
+        mitre = "Unknown"
 
         results.append({
             "timestamp": source.get("@timestamp"),

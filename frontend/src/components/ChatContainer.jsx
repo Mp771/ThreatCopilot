@@ -1,10 +1,10 @@
 import { useState, useEffect, useCallback } from "react";
-import axios from "axios";
+import axios from "../api";
 import MessageList from "./MessageList";
 import ChatInput from "./ChatInput";
 import HistoryPanel from "./HistoryPanel";
 
-const BACKEND_URL = "http://127.0.0.1:8000/nlp?session_id=chat1";
+const BACKEND_URL = "/nlp?session_id=chat1";
 
 export default function ChatContainer({ soundEnabled }) {
 
@@ -148,7 +148,7 @@ MITRE: ${response.data.events?.[0]?.mitre_technique || "N/A"}`
     try {
 
       const response = await axios.post(
-        "http://127.0.0.1:8000/generate-report",
+        "/generate-report",
         { events }
       );
 

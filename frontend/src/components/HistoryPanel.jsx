@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import axios from "../api";
 
 export default function HistoryPanel({ onLoadInvestigation }) {
 
@@ -10,7 +10,7 @@ export default function HistoryPanel({ onLoadInvestigation }) {
     const fetchHistory = async () => {
       try {
 
-        const res = await axios.get("http://127.0.0.1:8000/history");
+        const res = await axios.get("/history");
 
         setHistory(res.data.history || []);
 
@@ -29,7 +29,7 @@ export default function HistoryPanel({ onLoadInvestigation }) {
 
     try {
 
-      const res = await axios.get(`http://127.0.0.1:8000/history/${id}`);
+      const res = await axios.get(`/history/${id}`);
 
       if (onLoadInvestigation) {
         onLoadInvestigation(res.data);

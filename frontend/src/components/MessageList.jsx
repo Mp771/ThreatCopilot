@@ -32,7 +32,7 @@ export default function MessageList({ messages, isTyping }) {
           <div className="px-4 py-3 bg-slate-800/60 border border-cyber-cyan/20 rounded font-mono">
 
             <span className="text-cyber-cyan text-xs block mb-2 font-medium">
-              ANALYST
+              COPILOT
             </span>
 
             <div className="flex gap-1">

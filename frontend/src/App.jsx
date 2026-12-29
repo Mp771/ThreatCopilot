@@ -1,7 +1,10 @@
+import AuthenticationReplay from "./components/AuthenticationReplay";
+import SummaryHistory from "./components/SummaryHistory";
 import { useEffect, useState } from "react";
 
 import ChatContainer from "./components/ChatContainer";
 import Login from "./components/Login";
+import LiveMonitoring from "./components/LiveMonitoring";
 
 import {
   setAccessToken,
@@ -13,6 +16,12 @@ import "./App.css";
 
 
 function App() {
+  const [pendingQuery, setPendingQuery] = useState("");
+  function openChat(query) {
+    setPendingQuery(query);
+    setView("chat");
+  }
+  const [view, setView] = useState("chat");
   const [soundEnabled, setSoundEnabled] = useState(false);
 
   const [session, setSession] = useState(null);
@@ -32,8 +41,10 @@ function App() {
 
 
   function handleAuthenticated({ username, token }) {
+    setPendingQuery("");
     setAccessToken(token);
 
+    setView("chat");
     setSession({ username });
 
     setSessionNotice("");
@@ -115,10 +126,24 @@ function App() {
 
       </header>
 
+      <nav aria-label="Analyst workspace" className="flex flex-wrap gap-2 px-6 py-2 border-b border-cyber-green/20">
+        {[["chat", "Investigation terminal"], ["history", "Summary history"], ["live", "Live monitoring"], ["ml", "ML prioritization"]].map(([key, name]) => (
+          <button key={key} type="button" aria-pressed={view === key}
+            onClick={() => setView(key)}
+            className={`px-3 py-2 rounded border text-xs ${view === key ? "border-cyber-green text-cyber-green bg-cyber-green/10" : "border-slate-700 text-slate-300"}`}>
+            {name}
+          </button>
+        ))}
+      </nav>
       <main className="flex-1 flex flex-col min-h-0 p-4 md:p-6">
-
-        <ChatContainer soundEnabled={soundEnabled} />
-
+        <div className={view === "chat" ? "flex flex-col flex-1 min-h-0" : "hidden"}>
+          <ChatContainer soundEnabled={soundEnabled} pendingQuery={pendingQuery} dismissQuery={()=>setPendingQuery("")} />
+        </div>
+        <div className={view === "live" ? "flex flex-col flex-1 min-h-0" : "hidden"}>
+          <LiveMonitoring openChat={openChat} />
+        </div>
+        {view === "history" && <SummaryHistory />}
+        {view === "ml" && <AuthenticationReplay openChat={openChat} />}
       </main>
 
     </div>

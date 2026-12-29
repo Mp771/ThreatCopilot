@@ -17,7 +17,7 @@ export default function MessageItem({ role, text, timestamp }) {
       >
         {!isUser && (
           <span className="text-cyber-cyan text-xs block mb-1 font-medium">
-            ANALYST
+            COPILOT
           </span>
         )}
         <div className="whitespace-pre-wrap break-words">{text}</div>

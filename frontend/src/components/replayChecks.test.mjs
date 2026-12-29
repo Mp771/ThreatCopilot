@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import {checkReplay,checkReport} from "./replayChecks.mjs";
+const m={model:"xgboost",model_version:"test",decision_threshold:0.5};
+const row=(id,score)=>({candidate_id:"xgboost:"+id,event:{event_id:id},assessment:{...m,risk_score:score,flagged:score>=0.5}});
+const r={mode:"offline_precomputed_feature_replay",independent_evaluation:false,cohort:"lanl_primary_tier1_test",model:m.model,events_scored:434,events_flagged:1,matching_candidates:434,returned_candidates:2,candidates:[row("a",0.5),row("b",0.3)]};
+assert.equal(checkReplay(r,m,false),r);
+assert.throws(()=>checkReplay({...r,candidates:r.candidates.slice().reverse()},m,false));
+assert.throws(()=>checkReplay({...r,candidates:[r.candidates[0],r.candidates[0]]},m,false));
+assert.throws(()=>checkReplay(r,{...m,model_version:"other"},false));
+assert.throws(()=>checkReplay({...r,matching_candidates:1},m,true));
+const d={generation_status:"deterministic",evidence_package:{candidate_id:"xgboost:a",evidence_modality:"authentication"},verified_observations:[],evidence_limitations:[],recommended_analyst_actions:[]};
+assert.equal(checkReport(d,"xgboost:a"),d);
+assert.throws(()=>checkReport(d,"xgboost:b"));
+console.log("7 replay and report checks passed");

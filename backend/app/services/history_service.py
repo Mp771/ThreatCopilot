@@ -1,4 +1,13 @@
 import json
+from datetime import timezone
+
+def history_timestamp(value):
+    if value is None:
+        return None
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc).isoformat()
+
 from app.db.postgres import get_connection
 
 
@@ -9,8 +18,8 @@ def save_investigation(query, summary, events, user_id=None):
 
     cur.execute(
         """
-        INSERT INTO investigations (query, summary, events, user_id)
-        VALUES (%s, %s, %s, %s)
+        INSERT INTO investigations (query, summary, events, user_id, created_at)
+        VALUES (%s, %s, %s, %s, CURRENT_TIMESTAMP AT TIME ZONE 'UTC')
         """,
         (query, summary, json.dumps(events), user_id)
     )
@@ -48,7 +57,7 @@ def get_investigations(user_id, limit=20):
             "id": r[0],
             "query": r[1],
             "summary": r[2],
-            "created_at": r[3]
+            "created_at": history_timestamp(r[3])
         })
 
     return investigations
@@ -61,7 +70,7 @@ def get_investigation_by_id(investigation_id, user_id):
 
     cur.execute(
         """
-        SELECT query, summary, events
+        SELECT query, summary, events, created_at
         FROM investigations
         WHERE id = %s AND user_id = %s
         """,
@@ -79,5 +88,6 @@ def get_investigation_by_id(investigation_id, user_id):
     return {
         "query": row[0],
         "summary": row[1],
-        "events": row[2]
+        "events": row[2],
+        "created_at": history_timestamp(row[3])
     }

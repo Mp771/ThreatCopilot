@@ -1,118 +1,78 @@
-import os
-from dotenv import load_dotenv
-from elasticsearch import Elasticsearch
+from datetime import datetime, timezone
+from elasticsearch import Elasticsearch, ApiError
+from elastic_transport import TransportError
 from app.core.config import ELASTIC_URL, INDEX_NAME
-from typing import Optional
-
-load_dotenv()
-DEMO_MODE = os.getenv("DEMO_MODE", "true").lower() == "true"
+from app.services.query_time import relative_window, utc_bounds
 
 es = Elasticsearch(ELASTIC_URL)
+SEARCH_LIMIT = 10
+BUCKET_LIMIT = 10
 
-def build_time_filter(time_range: Optional[str]):
-    if DEMO_MODE:
+class SearchUnavailable(RuntimeError):
+    pass
+
+def build_time_filter(time_range):
+    if time_range is None:
         return None
-
-    if time_range == "last_24h":
-        return {
-            "range": {
-                "@timestamp": {
-                    "gte": "now-24h",
-                    "lte": "now"
-                }
-            }
-        }
-
-    if time_range == "yesterday":
-        return {
-            "range": {
-                "@timestamp": {
-                    "gte": "now-1d/d",
-                    "lt": "now/d"
-                }
-            }
-        }
-
-    return None
-
-
-def search_events(event=None, protocol=None, user=None, time_range=None):
-    must_clauses = []
-
-    # Normalize case
-    if event:
-        event = event.lower()
-        must_clauses.append({"term": {"event.action.keyword": event}})
-
-    if protocol:
-        protocol = protocol.lower()
-        must_clauses.append({"term": {"network.protocol.keyword": protocol}})
-
-    if user:
-        user = user.lower()
-        must_clauses.append({"term": {"user.name": user}})
-
-    time_filter = build_time_filter(time_range)
-    if time_filter:
-        must_clauses.append(time_filter)
-
-    if must_clauses:
-        query = {
-            "bool": {
-                "must": must_clauses
-            }
-        }
+    if isinstance(time_range,str):
+        bounds = relative_window(time_range)
+    elif isinstance(time_range,dict) and set(time_range)=={"gte","lt"} and all(isinstance(v,str) for v in time_range.values()):
+        bounds = utc_bounds(datetime.fromisoformat(time_range["gte"]),datetime.fromisoformat(time_range["lt"]))
     else:
-        query = {
-            "match_all": {}
-        }
+        raise ValueError("Invalid time boundaries")
+    return {"range":{"@timestamp":bounds}}
 
-    response = es.search(index=INDEX_NAME, query=query)
+def build_query(event=None,protocol=None,user=None,time_range=None):
+    filters = []
+    for field,value in (("event.action.keyword",event),("network.protocol.keyword",protocol),("user.name",user)):
+        if value:
+            filters.append({"term":{field:value.lower()}})
+    window = build_time_filter(time_range)
+    if window:
+        filters.append(window)
+    return {"bool":{"filter":filters}} if filters else {"match_all":{}}
 
+def execute_search(**kwargs):
+    try:
+        result = es.search(index=INDEX_NAME,allow_partial_search_results=False,**kwargs)
+    except (ApiError,TransportError,TimeoutError,OSError) as exc:
+        raise SearchUnavailable("Event retrieval failed") from exc
+    if result.get("timed_out") or result.get("_shards",{}).get("failed",0):
+        raise SearchUnavailable("Search incomplete")
+    return result
+
+
+def serialize_event_timestamp(value):
+    if not isinstance(value, str):
+        return value
+
+    try:
+        stamp = datetime.fromisoformat(value)
+
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=timezone.utc)
+
+        return stamp.astimezone(timezone.utc).isoformat()
+
+    except ValueError:
+        return value
+
+
+def search_events(event=None,protocol=None,user=None,time_range=None):
+    response = execute_search(query=build_query(event,protocol,user,time_range),size=SEARCH_LIMIT)
     results = []
     for hit in response["hits"]["hits"]:
         source = hit["_source"]
-
-        # A single event category cannot establish an ATT&CK technique.
-        mitre = "Unknown"
-
-        results.append({
-            "timestamp": source.get("@timestamp"),
-            "event": source.get("event.action"),
-            "user": source.get("user.name"),
-            "source_ip": source.get("source.ip"),
-            "protocol": source.get("network.protocol"),
-            "host": source.get("host.name"),
-            "mitre_technique": mitre
-        })
-
+        results.append({"timestamp":serialize_event_timestamp(source.get("@timestamp")),"event":source.get("event.action"),
+                        "user":source.get("user.name"),"source_ip":source.get("source.ip"),
+                        "protocol":source.get("network.protocol"),"host":source.get("host.name"),
+                        "mitre_technique":"Unknown"})
     return results
 
-
-def get_top_attackers(threshold: int = 0):
-
-    try:
-        threshold = int(threshold)
-    except:
-        threshold = 0
-
-    response = es.search(
-        index=INDEX_NAME,
-        size=0,
-        query={
-            "term": {
-                "event.action.keyword": "failure"
-            }
-        },
-        aggs={
-            "top_attackers": {
-                "terms": {
-                    "field": "source.ip.keyword"
-                }
-            }
-        }
-    )
-
-    buckets = response["aggregations"]["top_attackers"]["buckets"]
-
-    return [b for b in buckets if b["doc_count"] > threshold]
+def get_top_attackers(threshold=0,protocol=None,user=None,time_range=None):
+    threshold = int(threshold)
+    if threshold<0:
+        raise ValueError("Threshold cannot be negative")
+    result = execute_search(size=0,query=build_query("failure",protocol,user,time_range),
+        aggs={"top_attackers":{"terms":{"field":"source.ip.keyword","size":BUCKET_LIMIT,"show_term_doc_count_error":True}}})
+    return [b for b in result["aggregations"]["top_attackers"]["buckets"] if b["doc_count"]>threshold]

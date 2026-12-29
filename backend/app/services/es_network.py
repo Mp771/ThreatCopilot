@@ -10,3 +10,7 @@ def store_connection(connection):
         index=INDEX_NAME,
         document=connection
     )
+
+def refresh_connections():
+    response = es.indices.refresh(index=INDEX_NAME)
+    return response["_shards"]["failed"] == 0

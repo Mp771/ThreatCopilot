@@ -7,6 +7,20 @@ def save_alert(alert):
     cur = conn.cursor()
 
     try:
+        # Serialize the check and insert across processes for this single-host prototype.
+        if (alert.get("window_start") is not None and alert.get("window_end") is not None
+                and alert.get("destination_ip") is not None):
+            cur.execute("SELECT pg_advisory_xact_lock(518273006)")
+            cur.execute("""SELECT id FROM alerts WHERE alert_type=%s AND source_ip=%s
+                AND destination_ip=%s AND connection_count=%s AND window_start=%s
+                AND window_end=%s ORDER BY id LIMIT 1""",
+                (alert["alert_type"], alert["source_ip"], alert["destination_ip"],
+                 alert["connection_count"], alert["window_start"], alert["window_end"]))
+            prior = cur.fetchone()
+            if prior:
+                conn.commit()
+                alert["_existing_alert"] = True
+                return prior[0]
         cur.execute(
             """
             INSERT INTO alerts

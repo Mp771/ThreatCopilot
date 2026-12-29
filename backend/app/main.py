@@ -8,6 +8,7 @@ from app.routes import history
 from app.routes import auth
 from app.routes import network
 from app.routes import grounded_investigation
+from app.routes import conversations
 
 app = FastAPI(title="ThreatCopilot API")
 app.add_middleware(
@@ -26,6 +27,7 @@ app.include_router(auth.router)
 app.include_router(network.router, dependencies=[Depends(get_current_user)])
 app.include_router(ml.router, dependencies=[Depends(get_current_user)])
 app.include_router(grounded_investigation.router)
+app.include_router(conversations.router)
 
 
 @app.get("/")

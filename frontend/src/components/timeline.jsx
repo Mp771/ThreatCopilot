@@ -4,7 +4,7 @@ export default function Timeline({ events }) {
 
   return (
     <div className="mt-6 border border-cyber-green/30 rounded p-4 bg-black/40">
-      <h2 className="text-cyber-green font-mono mb-4">Attack Timeline</h2>
+      <h2 className="text-cyber-green font-mono mb-4">Event Timeline</h2>
 
       <div className="space-y-3">
         {events.map((e, i) => (

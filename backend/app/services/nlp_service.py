@@ -1,175 +1,90 @@
+"""Deterministic parser. Only completed retrievals commit legacy session context."""
 import re
-import os
-import json
-from dotenv import load_dotenv
-from google import genai
+from collections import OrderedDict
+from copy import deepcopy
+from threading import RLock
+from app.services.query_time import extract_time_window
 
-load_dotenv()
+GREETINGS = {"hi","hii","hiii","hello","hey","hi there","hey there","good morning","good evening"}
+SESSION_CONTEXT = OrderedDict()
+_LOCK = RLock()
+MAX_SESSIONS = 1024
+FIELDS = ("event","protocol","user","time_range","threshold")
+WORDS = set("show find me all any the security event events log logs login logins attempt attempts authentication auth detected detection failed failure failures vpn ssh malware brute force".split())
 
-API_KEY = os.getenv("GEMINI_API_KEY")
-USE_GEMINI = os.getenv("USE_GEMINI", "false").lower() == "true"
+def normalize(query):
+    query = query.lower().strip().strip(" ?!.'\"")
+    return " ".join(query.replace("today's","today").replace("yesterday's","yesterday").split())
 
-client = genai.Client(api_key=API_KEY) if API_KEY and USE_GEMINI else None
-SESSION_CONTEXT = {}
+def is_chat_query(query):
+    return normalize(query) in GREETINGS
 
-# Simple greetings
-GREETINGS = {"hi", "hello", "hey", "good morning", "good evening"}
+def unsupported(msg=None):
+    return {"intent":"unsupported","message":msg or (
+        "Unsupported or ambiguous security query. Try 'show failed VPN logins' "
+        "or 'show SSH failures on 2026-02-17'.")}
 
+def empty_filters():
+    return dict.fromkeys(FIELDS)
 
-def is_chat_query(query: str):
-    q = query.lower().strip()
+def remember_context(session_id, parsed):
+    if parsed.get("intent") != "investigation":
+        return
+    with _LOCK:
+        SESSION_CONTEXT[session_id] = {k:deepcopy(parsed.get(k)) for k in FIELDS}
+        SESSION_CONTEXT.move_to_end(session_id)
+        while len(SESSION_CONTEXT)>MAX_SESSIONS:
+            SESSION_CONTEXT.popitem(last=False)
 
+def parse_query(nl_query, session_id="default", *, previous=None):
+    """Pure interpretation with optional persisted previous context."""
+    q = normalize(nl_query)
     if q in GREETINGS:
-        return True
-
-    if len(q.split()) <= 2 and q not in ["vpn", "ssh", "malware"]:
-        return True
-
-    return False
-
-
-def rule_based_parser(nl_query: str, previous: dict):
-    nl_query = nl_query.lower()
-    structured = previous.copy()
-
-    if "failed" in nl_query:
-        structured["event"] = "failure"
-
-    if "malware" in nl_query:
-        structured["event"] = "malware_detected"
-
-    if "vpn" in nl_query:
-        structured["protocol"] = "vpn"
-
-    if "ssh" in nl_query:
-        structured["protocol"] = "ssh"
-
-    if "last 24" in nl_query:
-        structured["time_range"] = "last_24h"
-
-    if "yesterday" in nl_query:
-        structured["time_range"] = "yesterday"
-
-    if "brute" in nl_query:
-        structured["event"] = "failure"
-
-    threshold_match = re.search(r"more than (\d+)", nl_query)
-    if threshold_match:
-        structured["threshold"] = int(threshold_match.group(1))
-
-    return structured
-
-
-def llm_parse(nl_query: str):
-    if not client:
-        return None
-
-    prompt = f"""
-You are a SOC investigation assistant.
-
-Convert the following query into STRICT JSON.
-
-Required keys:
-event, protocol, user, time_range, threshold
-
-If unknown use null.
-
-Query:
-{nl_query}
-"""
-
+        return {"intent":"chat","message":"Hello! Ask about VPN or SSH failures, malware events or failed-login thresholds."}
+    if not q or len(q)>500:
+        return unsupported()
     try:
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt
-        )
-
-        if not response.candidates:
-            return None
-
-        content = response.candidates[0].content
-        if not content or not content.parts:
-            return None
-
-        part = content.parts[0]
-
-        if not hasattr(part, "text"):
-            return None
-
-        raw_text = part.text
-
-        if not raw_text:
-            return None
-
-        start = raw_text.find("{")
-        end = raw_text.rfind("}") + 1
-
-        if start == -1 or end == -1:
-            return None
-
-        json_text = raw_text[start:end]
-
-        return json.loads(json_text)
-
-    except Exception as e:
-        print("LLM parsing failed:", e)
-        return None
-
-
-def normalize_event(event: str | None):
-
-    if not event:
-        return None
-
-    event = event.lower()
-
-    if "brute" in event:
-        return "failure"
-
-    if "failed" in event:
-        return "failure"
-
-    if "malware" in event:
-        return "malware_detected"
-
-    return event
-
-
-def parse_query(nl_query: str, session_id: str = "default"):
-
-    # Detect greeting / non-investigation query
-    if is_chat_query(nl_query):
-
-        return {
-            "intent": "chat",
-            "message": "Hello! Ask me about security events like VPN failures or brute force attempts."
-        }
-
-    previous = SESSION_CONTEXT.get(session_id, {
-        "event": None,
-        "protocol": None,
-        "user": None,
-        "time_range": None,
-        "threshold": None
-    })
-
-    llm_result = llm_parse(nl_query) if USE_GEMINI else None
-
-    if llm_result:
-        structured = {**previous, **llm_result}
+        rest, window = extract_time_window(q)
+    except ValueError as exc:
+        return unsupported(f"Invalid date or time filter: {exc}.")
+    rest = " ".join(rest.split())
+    result = empty_filters()
+    if not rest and window:
+        if previous is None:
+            with _LOCK:
+                previous = deepcopy(SESSION_CONTEXT.get(session_id,{}))
+        result.update({k:deepcopy(previous.get(k)) for k in FIELDS})
     else:
-        structured = rule_based_parser(nl_query, previous)
-
-    structured["event"] = normalize_event(structured.get("event"))
-
-    if structured.get("threshold") is not None:
-        try:
-            structured["threshold"] = int(structured["threshold"])
-        except:
-            structured["threshold"] = None
-
-    SESSION_CONTEXT[session_id] = structured
-
-    structured["intent"] = "investigation"
-
-    return structured
+        threshold = re.search(r"\bmore than (\d+)\b",rest)
+        if threshold:
+            number = int(threshold[1])
+            if number>1000000:
+                return unsupported("Threshold outside supported range.")
+            result["threshold"] = number
+            rest = (rest[:threshold.start()]+" "+rest[threshold.end():]).strip()
+        rest = " ".join(rest.split())
+        words = set(rest.split())
+        if not words or not words.issubset(WORDS):
+            return unsupported()
+        protocols = words & {"vpn","ssh"}
+        if len(protocols)>1:
+            return unsupported("Select one protocol.")
+        if protocols:
+            result["protocol"] = next(iter(protocols))
+        brute = bool(re.search(r"\bbrute force\b",rest))
+        if words & {"brute","force"} and not brute:
+            return unsupported()
+        failed = bool(words & {"failure","failures","failed"}) or brute
+        if failed and "malware" in words:
+            return unsupported("Select one event category.")
+        if failed:
+            result["event"] = "failure"
+        elif "malware" in words:
+            result["event"] = "malware_detected"
+        if not result["event"] and not result["protocol"]:
+            if not re.fullmatch(r"(?:(?:show|find)(?: me)? )?(?:all |any )?(?:security )?(?:logs|events)",rest):
+                return unsupported()
+        if result["threshold"] is not None and result["event"]!="failure":
+            return unsupported("Threshold analysis requires failed-login events.")
+    result["time_range"] = window
+    return {**result,"intent":"investigation"}

@@ -115,7 +115,7 @@ def test_history_scope(api, monkeypatch):
     assert api.get("/history/1", headers=token(2)).status_code == 404
     sql, params = cursor.execute.call_args.args
     assert "AND user_id = %s" in sql and params == (1, 2)
-    cursor.fetchone.return_value = ("query", "summary", [])
+    cursor.fetchone.return_value = ("query", "summary", [], datetime(2026, 1, 1))
     assert api.get("/history/1", headers=token()).status_code == 200
 
 

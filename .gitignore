@@ -12,3 +12,14 @@ docs/phase3_integration_report.md
 docs/project_context.md
 docs/research_constraints.md
 AGENTS.md
+
+# Local backups and virtual environments
+*.bak
+.venv/
+
+# Generated ML artifacts
+backend/models/
+
+# Local evaluation artifacts
+backend/evaluation/results/
+

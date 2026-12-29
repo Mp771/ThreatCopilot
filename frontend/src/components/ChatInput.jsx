@@ -1,17 +1,27 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 
 export default function ChatInput({ onSend, disabled }) {
   const [message, setMessage] = useState('');
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (!disabled) {
+      inputRef.current?.focus();
+    }
+  }, [disabled]);
 
   const handleSubmit = useCallback(() => {
     const trimmed = message.trim();
     if (!trimmed || disabled) return;
     onSend(trimmed);
     setMessage('');
+    if (inputRef.current) {
+      inputRef.current.style.height = 'auto';
+    }
   }, [message, onSend, disabled]);
 
   const handleKeyDown = (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       handleSubmit();
     }
@@ -32,6 +42,7 @@ export default function ChatInput({ onSend, disabled }) {
           &gt;_{message ? '' : <span className="animate-blink ml-0.5">|</span>}
         </span>
         <textarea
+          ref={inputRef}
           value={message}
           onChange={handleChange}
           onKeyDown={handleKeyDown}

@@ -9,6 +9,7 @@ MODEL = r"(xgboost|xgb|random forest|random_forest|rf|logistic regression|logist
 REPORT_QUERIES = ("report", "generate report", "generate a report", "generate an investigation report",
                   "generate investigation report", "create report", "create a report",
                   "download report", "export report", "summary", "summarize this")
+BATCH_CID = r"batch:[a-f0-9]{64}:(?:xgboost|random_forest|logistic_regression):[1-9]\d{0,3}"
 CID = r"(?:xgboost|random_forest|logistic_regression):lanl-auth:[1-9]\d{0,17}"
 
 
@@ -123,14 +124,17 @@ def investigate(target):
 
 def report(target, question="", saved=None):
     network = bool(re.fullmatch(r"[1-9]\d{0,9}",target))
-    if not network and not re.fullmatch(CID,target):
-        return issue("Select a saved alert or a LANL candidate.")
+    submitted = bool(re.fullmatch(BATCH_CID,target))
+    if not network and not submitted and not re.fullmatch(CID,target):
+        return issue("Select a saved alert or authentication candidate.")
+    if submitted and saved is None:
+        return issue("Select an owner-authorized submitted candidate first.")
     d = saved if saved is not None else investigate(target)
     p = d["evidence_package"]
     kind, key = ("network","alert_id") if network else ("authentication","candidate_id")
     if d["generation_status"] != "deterministic" or p["evidence_modality"] != kind or str(p[key]) != target:
         raise ValueError("Evidence mismatch")
-    title = "Network alert #"+target if network else "LANL · "+target
+    title = "Network alert #"+target if network else ("Submitted authentication · " if submitted else "LANL · ")+target
     lines = [f"Deterministic · {p['retrieval_status']} · {d['supported_claims']}/{d['total_claims']} claims supported"]
     if saved is not None:
         lines.append("Using the saved investigation and its original evidence window.")
@@ -146,7 +150,7 @@ def report(target, question="", saved=None):
             lines.append("The flag compares the recorded score with the decision threshold. Feature contributions are unavailable.")
             lines.extend(v for v in verified if v.startswith(("experimental_risk_score", "decision_threshold", "flagged_status")))
     elif "historical features" in question:
-        lines.append("Precomputed prior authentication features:")
+        lines.append("Calculated prior submitted authentication features:" if submitted else "Precomputed prior authentication features:")
         lines.extend(v for v in verified if v.startswith(("user_", "source_auth_count", "source_failure_count", "destination_auth_count", "destination_unique_source_users")))
     elif "evidence" in question:
         lines.append("Expand Evidence and claim verification below for verified observations, fact IDs and provenance.")
@@ -163,7 +167,16 @@ def report(target, question="", saved=None):
     return answer(title, "\n".join(lines), [target], investigation=d)
 
 
-def route(query, previous):
+def report_batch(target, question, owner):
+    if type(owner) is not int:
+        return issue("Submitted candidate not found.")
+    from app.services.batch_evidence import investigate_saved_batch
+    from fastapi.encoders import jsonable_encoder
+    data = jsonable_encoder(investigate_saved_batch(owner,target))
+    return report(target,question,data)
+
+
+def route(query, previous, owner=None):
     q = " ".join(clean(query).lower().split()).strip(" .!?")
     q = re.sub(r"^please ", "", q)
     q = re.sub(r"^(?:please )?(?:show|list|get|display|give)(?: me)? (?:the )?", "", q)
@@ -180,6 +193,12 @@ def route(query, previous):
     m = re.fullmatch(r"(?:investigate|explain|review|open)?\s*(?:network )?alert\s*#?([1-9]\d{0,9})", q)
     if m:
         return report(m[1])
+    submitted = re.fullmatch(r"(?:(?:investigate|review|explain|open) )?(?:candidate )?("+BATCH_CID+")",q)
+    if submitted:
+        return report_batch(submitted[1],"",owner)
+    submitted = re.fullmatch(r"(?:generate (?:a )?)?report (?:for )?(?:candidate )?("+BATCH_CID+")",q)
+    if submitted:
+        return report_batch(submitted[1],"report",owner)
     m = re.fullmatch(r"(?:(?:investigate|review|explain) )?(?:candidate )?("+CID+")",q)
     if m:
         return report(m[1])
@@ -191,6 +210,8 @@ def route(query, previous):
         target = ranking[rank-1]
         if (q.endswith("alert") and not target.isdigit()) or (q.endswith(("candidate","event")) and target.isdigit()):
             return issue("That rank belongs to a different source. Specify the alert or candidate ID.")
+        if re.fullmatch(BATCH_CID,target):
+            return dict(report_batch(target,"",owner),ranking=ranking)
         return dict(report(target),ranking=ranking)
     explicit = re.fullmatch(r"(?:generate (?:a )?)?report (?:for )?(?:network )?alert #?([1-9]\d{0,9})", q)
     if explicit:
@@ -273,9 +294,9 @@ def restore(cursor, previous, owner, conversation_id):
     return {"workspace":dict(state,saved_report=row[0]["investigation"])}
 
 
-def dispatch(query, previous):
+def dispatch(query, previous, owner=None):
     try:
-        return route(query,previous)
+        return route(query,previous,owner=owner)
     except Exception as exc:
         if getattr(exc,"status_code",None)==404:
             return issue("The requested alert or candidate was not found.")

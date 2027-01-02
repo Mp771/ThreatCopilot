@@ -87,7 +87,7 @@ def send_turn(owner,conversation_id,request_id,query):
                 return {"messages":[message_dict(m) for m in existing],"replayed":True}
             from app.services.unified_chat import clean, dispatch, context_for, restore, retain_report_context
             restored=restore(cur,previous,owner,conversation_id)
-            result=dispatch(query,restored)
+            result=dispatch(query,restored,owner=owner)
             workspace=result is not None
             if not workspace:
                 parsed=parse_query(clean(query),previous={} if "workspace" in previous else previous)

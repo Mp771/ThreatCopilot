@@ -1,5 +1,6 @@
 import { useState } from "react";
 import api from "../api";
+import AuthenticationBatch from "./AuthenticationBatch";
 import { checkReplay, checkReport } from "./replayChecks.mjs";
 
 const btn = "rounded border border-cyber-green/50 px-3 py-2 text-cyber-green disabled:opacity-40 hover:bg-cyber-green/10";
@@ -78,6 +79,7 @@ export default function AuthenticationReplay({openChat}) {
       {busy && <p role="status">{busy}…</p>}
       {error && <p role="alert" className="text-amber-300">{error}</p>}
     </section>
+    <AuthenticationBatch openChat={openChat} />
     {picked && <section className={panel}>
       <h3 className="text-cyber-green">{picked.candidate_id} · Score {picked.assessment.risk_score.toFixed(4)}</h3>
       <details><summary className="cursor-pointer">Authentication event and prior features</summary><pre className="whitespace-pre-wrap break-all">{JSON.stringify(picked.event,null,2)}</pre></details>

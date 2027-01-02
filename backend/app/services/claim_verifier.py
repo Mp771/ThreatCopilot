@@ -176,7 +176,14 @@ def verify_claims(
             results.append(ClaimVerification(claim_id=claim_id, outcome="invalid_claim", reason="Claim temporal scope does not match the evidence fact scope."))
             continue
 
-        if field not in ALLOWED_FIELDS:
+        batch_type = {"event_id": "string", "event_timestamp": "integer"}.get(field)
+        batch_field = (
+            batch_type is not None
+            and evidence_package.evidence_modality == "authentication"
+            and evidence_package.retrieval_method == "owner_scoped_saved_batch_evidence"
+            and fact.data_type == batch_type
+        )
+        if field not in ALLOWED_FIELDS and not batch_field:
             results.append(ClaimVerification(claim_id=claim_id, outcome="invalid_claim", reason=f"Unsupported evidence field: {field!r}."))
             continue
 
